@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7ef">
+  <title>GREEN FUTURE - Майбутнє нашої планети</title>
+  <style>
+    /* 01. Палітра та базові стилі */
+    :root{color-scheme:light;--bg:#f4f7ef;--paper:#fff;--ink:#152d25;--muted:#52675c;--line:#d8e2d5;--accent:#246847;--lime:#d7f276;--hero:#e6efde;--sky:#dbece4;--sky2:#f4f8e9;--ocean:#388e9c;--ocean2:#a8d8d6;--land:#b6d976;--land2:#397c53;--cloud:#faffef;--star:#fff;--shadow:0 18px 60px #183f2510;--radius:26px}
+    html[data-theme="dark"]{color-scheme:dark;--bg:#0b1614;--paper:#14231f;--ink:#eaf4e8;--muted:#a8beb1;--line:#30443a;--accent:#bce67a;--lime:#d7f276;--hero:#132720;--sky:#0a152a;--sky2:#1a353a;--ocean:#183b65;--ocean2:#477a91;--land:#4b795f;--land2:#244b3e;--cloud:#a5c3d6;--shadow:0 18px 60px #0003}
+    *,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;transition:background .4s,color .4s}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}h1,h2,h3,p{margin:0}h1,h2,h3{overflow-wrap:anywhere;line-height:1.12;letter-spacing:-.04em}p{color:var(--muted)}svg{display:block}::selection{background:var(--lime);color:#13251a}.wrap{width:min(1180px,calc(100% - 48px));margin:auto}.section{padding:78px 0}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--accent);font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.dot{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px color-mix(in srgb,currentColor 13%,transparent)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin:12px 0 30px}.section-head h2{font-size:clamp(2rem,4.5vw,3.65rem);max-width:700px}.section-head p{max-width:380px}.skip{position:absolute;left:15px;top:-100px;background:var(--lime);color:#152d25;padding:10px;z-index:99}.skip:focus{top:10px}
+    /* 02. Навігація та перемикач теми */
+    header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-size:1.05rem;font-weight:900;letter-spacing:-.05em;white-space:nowrap}.brand-mark{width:36px;height:36px;background:var(--lime);color:#152d25;border-radius:12px;display:grid;place-items:center}.brand small{display:block;font-size:.56rem;letter-spacing:.16em;font-weight:700;color:var(--muted);line-height:1.2}.nav-links{display:flex;gap:28px;align-items:center;font-size:.85rem;font-weight:650;color:var(--muted)}.nav-links a:hover{color:var(--accent)}.theme-btn{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:100px;padding:7px 12px 7px 7px;font-size:.76rem;font-weight:750;white-space:nowrap}.mini-earth{width:30px;height:30px;border-radius:50%;overflow:hidden;box-shadow:inset -4px -4px 7px #0004;transition:transform .5s,filter .5s;background:#72bbc0}.theme-btn:hover .mini-earth{transform:rotate(25deg)}[data-theme="dark"] .mini-earth{filter:brightness(.66) saturate(.8);transform:rotate(-18deg)}
+    /* 03. Перший екран та SVG-ілюстрація */
+    .hero{margin-top:24px;min-height:570px;border:1px solid var(--line);background:var(--hero);border-radius:36px;overflow:hidden;display:grid;grid-template-columns:1.04fr 1fr;position:relative}.hero-copy{padding:clamp(28px,5vw,70px);padding-right:10px;display:flex;flex-direction:column;justify-content:center;z-index:1}.hero h1{font-size:clamp(3.1rem,6.4vw,6.1rem);line-height:.99;letter-spacing:-.075em;margin:22px 0}.hero h1 em{font-style:normal;color:var(--accent)}.hero-copy>p{font-size:clamp(.97rem,1.5vw,1.15rem);max-width:460px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:#152d25;border:1px solid transparent;border-radius:100px;padding:13px 21px;font-weight:800;font-size:.88rem;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px #1b472523}.btn.alt{background:transparent;border-color:var(--line);color:var(--ink)}.hero-note{display:flex;gap:10px;align-items:center;margin-top:29px;font-size:.75rem;color:var(--muted)}.hero-note span{font-size:1.05rem}.planet-panel{position:relative;display:grid;place-items:center;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,var(--sky2),var(--sky) 72%,transparent 100%);isolation:isolate}.planet-panel::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--muted) .7px,transparent .7px);background-size:26px 26px;opacity:.13;mask-image:radial-gradient(ellipse,#000,transparent 78%)}.planet-svg{width:100%;max-width:620px;height:auto;overflow:visible;position:relative}.planet-float{animation:float 7s ease-in-out infinite;transform-origin:center}.stars{opacity:.12;transition:opacity .8s}.citylights{opacity:0;transition:opacity .8s}.night-shade{opacity:.15;transition:opacity .8s}[data-theme="dark"] .stars{opacity:1}[data-theme="dark"] .citylights{opacity:1}[data-theme="dark"] .night-shade{opacity:.6}.ocean-stop1{stop-color:var(--ocean2)}.ocean-stop2{stop-color:var(--ocean)}.land-stop1{stop-color:var(--land)}.land-stop2{stop-color:var(--land2)}.clouds{fill:none;stroke:var(--cloud);stroke-linecap:round;opacity:.42;transition:opacity .5s}[data-theme="dark"] .clouds{opacity:.19}.planet-label{position:absolute;bottom:24px;left:24px;right:24px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:.67rem;letter-spacing:.13em;font-weight:800;color:var(--muted)}.planet-label span:first-child{display:flex;align-items:center;gap:9px}.mode-tag{position:absolute;top:22px;right:22px;padding:7px 12px;background:var(--paper);border:1px solid var(--line);border-radius:100px;font-size:.7rem;font-weight:700;color:var(--ink)}@keyframes float{50%{transform:translateY(-10px)}}
+    /* 04. Інформаційні картки */
+    .ribbon{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line);padding:27px 0}.ribbon div{padding:0 24px;border-right:1px solid var(--line);display:flex;align-items:center;gap:15px}.ribbon div:first-child{padding-left:0}.ribbon div:last-child{border:0}.ribbon strong{font-size:clamp(1.6rem,4vw,2.65rem);letter-spacing:-.07em;line-height:1;color:var(--accent)}.ribbon span{font-size:.82rem;color:var(--muted);line-height:1.4}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.info-card{border:1px solid var(--line);border-radius:var(--radius);padding:25px;background:var(--paper);box-shadow:var(--shadow);transition:transform .25s}.info-card:hover{transform:translateY(-5px)}.card-art{height:154px;border-radius:17px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:22px}.card-art svg{width:100%;height:100%}.art-no{position:absolute;left:14px;top:12px;font-size:.68rem;font-weight:850;letter-spacing:.1em;color:#183c31}.info-card h3{font-size:1.45rem;margin-bottom:10px}.info-card p{font-size:.93rem}.tiny-tag{display:inline-block;margin-top:18px;color:var(--accent);font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    /* 05. Чекліст екозвичок */
+    .challenge{background:var(--paper);border:1px solid var(--line);border-radius:32px;padding:clamp(22px,4vw,48px);display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;box-shadow:var(--shadow)}.challenge h2,.quiz-intro h2{font-size:clamp(2rem,4vw,3.2rem);margin:14px 0}.challenge p,.quiz-intro p{max-width:420px}.progress-box{margin-top:25px;padding:22px;border:1px solid var(--line);border-radius:20px;background:var(--bg)}.progress-num{display:flex;align-items:baseline;gap:8px}.progress-num strong{font-size:3rem;line-height:1;letter-spacing:-.08em;color:var(--accent)}.progress-num span{font-size:.82rem;color:var(--muted)}.progress-track{height:10px;background:var(--line);border-radius:10px;overflow:hidden;margin:16px 0 10px}.progress-fill{width:0;height:100%;background:var(--accent);border-radius:10px;transition:width .4s}.progress-box p{font-size:.82rem}.reset{background:none;border:0;color:var(--accent);font-weight:750;font-size:.78rem;padding:8px 0;text-decoration:underline;text-underline-offset:3px}.habit-list{display:grid;gap:10px;align-content:center}.habit{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:17px;padding:13px 16px;cursor:pointer;transition:border .2s,background .2s}.habit:hover{border-color:var(--accent)}.habit:has(input:checked){background:color-mix(in srgb,var(--accent) 8%,var(--paper));border-color:var(--accent)}.habit input{width:21px;height:21px;accent-color:var(--accent);flex-shrink:0}.habit-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:var(--hero);font-size:1.3rem;flex-shrink:0}.habit strong{display:block;font-size:.92rem}.habit small{display:block;color:var(--muted);font-size:.75rem}
+    /* 06. Інтерактивний тест */
+    .quiz{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}.quiz-intro{padding:20px 0}.quiz-box{border:1px solid var(--line);background:var(--paper);border-radius:28px;min-height:340px;padding:clamp(22px,4vw,35px);box-shadow:var(--shadow)}.quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:.75rem;font-weight:800;color:var(--muted);gap:10px}.quiz-dots{display:flex;gap:5px}.quiz-dots span{height:6px;width:24px;border-radius:6px;background:var(--line)}.quiz-dots span.active{background:var(--accent)}.quiz-box h3{font-size:1.55rem;margin:21px 0}.answers{display:grid;gap:9px}.answer{display:flex;text-align:left;gap:11px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:11px 14px;color:var(--ink);background:var(--bg);font-size:.9rem}.answer:not(:disabled):hover{border-color:var(--accent)}.answer:disabled{cursor:default;opacity:1}.answer.correct{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}.answer.wrong{border-color:#b8604f;background:color-mix(in srgb,#b8604f 12%,var(--paper))}.answer-letter{font-size:.7rem;font-weight:800;border:1px solid var(--line);border-radius:7px;padding:2px 7px;color:var(--muted)}.feedback{font-size:.85rem;margin-top:15px;min-height:25px}.quiz-next{margin-top:14px}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}.result-score{font-size:3.5rem;letter-spacing:-.08em;font-weight:900;color:var(--accent);line-height:1}
+    /* 07. Фінальний блок та адаптивність */
+    .closing{position:relative;overflow:hidden;border-radius:30px;background:#183b2c;color:#f3f8e9;padding:clamp(30px,6vw,70px);display:flex;justify-content:space-between;align-items:center;gap:25px}.closing::after{content:"";position:absolute;width:400px;height:400px;border:1px solid #d7f27635;border-radius:50%;right:-120px;top:-120px;box-shadow:0 0 0 35px #d7f2760b,0 0 0 70px #d7f2760b;pointer-events:none}.closing h2{font-size:clamp(2.1rem,5vw,4rem);max-width:710px;position:relative;z-index:1}.closing p{color:#b9d3b8;margin-top:15px}.closing .btn{position:relative;z-index:1;flex-shrink:0}footer{padding:35px 0 25px}.foot-row{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.foot-row p{font-size:.8rem}.sources{border-top:1px solid var(--line);margin-top:20px;padding-top:17px;font-size:.74rem;color:var(--muted);display:flex;gap:8px 15px;flex-wrap:wrap}.sources a{text-decoration:underline;text-underline-offset:3px}.sources a:hover{color:var(--accent)}
+    @media(max-width:900px){.nav-links{gap:15px}.hero{min-height:480px}.hero-copy{padding:35px 0 35px 35px}.cards{gap:12px}.info-card{padding:17px}.challenge{gap:22px}.ribbon div{padding:0 14px}}
+    @media(max-width:700px){.wrap{width:calc(100% - 28px)}.nav{height:66px;gap:10px}.nav-links{display:none}.theme-btn{font-size:.72rem}.hero{grid-template-columns:1fr;margin-top:14px;border-radius:25px}.hero-copy{padding:30px 24px 14px}.hero h1{font-size:clamp(3.2rem,11vw,5rem)}.planet-panel{min-height:310px}.planet-svg{width:min(100%,430px)}.planet-label{bottom:14px;left:14px;right:14px;font-size:.58rem}.mode-tag{top:10px;right:12px}.ribbon{padding:20px 0}.ribbon div{display:block;padding:0 9px}.ribbon span{display:block;margin-top:7px;font-size:.7rem}.section{padding:48px 0}.section-head{display:block;margin-bottom:22px}.section-head p{margin-top:14px}.cards,.challenge,.quiz{grid-template-columns:1fr}.card-art{height:165px}.challenge{gap:24px}.quiz{gap:10px}.quiz-intro{padding:0 0 10px}.closing{display:block}.closing .btn{margin-top:22px}.hero-note{margin-top:18px}.habit{padding:12px}.foot-row{align-items:flex-start;flex-direction:column;gap:12px}}
+    @media(max-width:400px){.nav .brand small{display:none}.nav .brand{gap:6px;font-size:.96rem}.nav .brand-mark{width:30px;height:30px}.theme-btn{gap:6px;padding:5px 9px 5px 5px}.mini-earth{width:26px;height:26px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">До основного вмісту</a>
+  <header>
+    <nav class="wrap nav" aria-label="Головна навігація">
+      <a class="brand" href="#top" aria-label="EARTH 01 — на початок"><span class="brand-mark"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg></span><span>EARTH / 01<small>ONE PLANET. ONE FUTURE.</small></span></a>
+      <div class="nav-links"><a href="#why">Чому це важливо</a><a href="#challenge">Екозвички</a><a href="#quiz">Екотест</a></div>
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Увімкнути темну тему" aria-pressed="false"><svg class="mini-earth" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#64b9c9"/><path d="M5 8 13 3 20 5 22 11 17 15 15 23 9 20 7 14ZM19 21 24 20 29 25 24 35 20 37 19 29ZM26 5 35 9 38 18 31 21 28 14 23 12Z" fill="#a8d567"/><path d="M33 3A20 20 0 0 1 9 36Q32 36 33 3Z" fill="#142842" opacity=".25"/></svg><span id="themeText">Темна тема</span></button>
+    </nav>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> Місія 01 / Зберегти майбутнє</div>
+        <h1 id="hero-title">У нас є лише <em>одна</em> Земля.</h1>
+        <p>Екологія — це не лише про природу. Це про повітря, яким ми дихаємо, воду, яку п'ємо, і майбутнє, яке створюємо щодня.</p>
+        <div class="actions"><a class="btn" href="#challenge">Почати зміни <span aria-hidden="true">↗</span></a><a class="btn alt" href="#why">Дізнатися більше ↓</a></div>
+        <div class="hero-note"><span aria-hidden="true">🌱</span> Маленькі рішення. Великий спільний вплив.</div>
+      </div>
+      <div class="planet-panel">
+        <span class="mode-tag" id="planetMode">☀ Денна сторона</span>
+        <svg class="planet-svg" viewBox="0 0 560 530" role="img" aria-labelledby="earthTitle earthDesc">
+          <title id="earthTitle">Стилізована планета Земля</title><desc id="earthDesc">Блакитні океани, зелені континенти та орбіти. У темній темі планета переходить у нічне освітлення.</desc>
+          <defs>
+            <radialGradient id="ocean" cx="30%" cy="25%" r="78%"><stop class="ocean-stop1" offset="0"/><stop class="ocean-stop2" offset="1"/></radialGradient>
+            <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop class="land-stop1" offset="0"/><stop class="land-stop2" offset="1"/></linearGradient>
+            <radialGradient id="shade" cx="25%" cy="22%" r="80%"><stop offset="30%" stop-color="#081629" stop-opacity="0"/><stop offset="100%" stop-color="#081629" stop-opacity=".94"/></radialGradient>
+            <radialGradient id="glow"><stop offset="68%" stop-color="#81c9b3" stop-opacity=".04"/><stop offset="78%" stop-color="#81c9b3" stop-opacity=".25"/><stop offset="100%" stop-color="#81c9b3" stop-opacity="0"/></radialGradient>
+            <clipPath id="earthClip"><circle cx="280" cy="254" r="165"/></clipPath>
+            <filter id="lightGlow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.3"/></filter>
+          </defs>
+          <g class="stars" fill="var(--star)"><circle cx="60" cy="96" r="2"/><circle cx="120" cy="50" r="1.2"/><circle cx="477" cy="74" r="2"/><circle cx="505" cy="174" r="1"/><circle cx="468" cy="402" r="1.6"/><circle cx="88" cy="415" r="2"/><circle cx="35" cy="284" r="1.3"/><circle cx="396" cy="35" r="1"/><circle cx="325" cy="474" r="1.2"/><path d="M70 190v14m-7-7h14M485 325v16m-8-8h16" stroke="var(--star)" stroke-width="1.4"/></g>
+          <circle cx="280" cy="254" r="213" fill="url(#glow)"/>
+          <circle cx="280" cy="254" r="207" fill="none" stroke="var(--accent)" stroke-opacity=".25" stroke-dasharray="2 9"/>
+          <ellipse cx="280" cy="254" rx="238" ry="92" transform="rotate(-27 280 254)" fill="none" stroke="var(--accent)" stroke-opacity=".34"/>
+          <g class="planet-float">
+            <circle cx="280" cy="254" r="169" fill="none" stroke="var(--cloud)" stroke-opacity=".45" stroke-width="3"/>
+            <circle cx="280" cy="254" r="165" fill="url(#ocean)"/>
+            <g clip-path="url(#earthClip)">
+              <g fill="url(#land)" stroke="var(--land2)" stroke-opacity=".25" stroke-width=".8">
+                <!-- Стилізовані континенти, намальовані в SVG -->
+                <path d="M109 155 132 132 151 123 163 106 187 101 205 112 214 126 239 128 251 146 239 159 218 165 219 179 203 190 198 208 184 217 180 231 164 225 158 211 144 203 136 184 114 180Z"/>
+                <path d="M182 229 194 234 205 247 220 248 228 259 217 263 201 254 191 246Z"/>
+                <path d="M222 263 241 255 260 264 278 278 285 293 272 317 260 332 255 352 238 373 230 389 220 382 218 360 209 343 213 324 200 305 202 284Z"/>
+                <path d="M248 100 275 90 296 101 291 120 274 136 262 128 252 113Z"/>
+                <path d="M312 151 320 132 335 129 341 109 361 107 378 123 397 119 411 130 432 136 452 156 468 180 458 207 434 211 419 198 408 215 393 209 385 224 368 214 358 198 342 200 332 186 309 189 301 175Z"/>
+                <path d="M315 196 338 188 361 200 375 224 369 243 356 255 349 277 336 298 326 295 319 275 308 264 303 244 292 226 299 208Z"/>
+                <path d="M368 217 383 220 397 239 390 254 378 244 373 230Z"/>
+                <path d="M402 222 415 233 422 253 415 263 406 248Z"/>
+                <path d="M427 283 447 272 466 289 473 307 451 320 434 311 419 316 413 302Z"/>
+                <path d="M368 282 376 294 367 310 362 305Z"/><path d="M411 265 426 271 428 278 418 276Z"/>
+                <path d="M145 397 176 389 211 400 240 396 273 409 300 398 337 406 368 395 410 407 420 432 138 439Z" fill="var(--cloud)"/>
+              </g>
+              <g fill="none" stroke="var(--cloud)" stroke-opacity=".2" stroke-width=".8"><ellipse cx="280" cy="254" rx="65" ry="165"/><ellipse cx="280" cy="254" rx="126" ry="165"/><path d="M115 254H445M138 175Q280 210 422 175M138 333Q280 298 422 333"/></g>
+              <g class="clouds" stroke-width="5"><path d="M120 170Q153 150 183 156T235 151"/><path d="M269 177Q297 163 320 174T370 171"/><path d="M133 261Q162 249 190 261"/><path d="M267 333Q307 319 332 329T388 319"/><path d="M352 118Q375 133 405 129"/></g>
+              <circle class="night-shade" cx="280" cy="254" r="165" fill="url(#shade)"/>
+              <g class="citylights" fill="#ffe5a1"><g filter="url(#lightGlow)"><circle cx="325" cy="169" r="5"/><circle cx="338" cy="161" r="5"/><circle cx="347" cy="175" r="5"/><circle cx="408" cy="185" r="5"/><circle cx="205" cy="177" r="5"/><circle cx="191" cy="183" r="5"/><circle cx="251" cy="306" r="5"/><circle cx="451" cy="301" r="5"/></g><circle cx="325" cy="169" r="2.3"/><circle cx="338" cy="161" r="2"/><circle cx="347" cy="175" r="2.5"/><circle cx="408" cy="185" r="2.5"/><circle cx="205" cy="177" r="2.2"/><circle cx="191" cy="183" r="2"/><circle cx="251" cy="306" r="2"/><circle cx="451" cy="301" r="2.2"/><circle cx="330" cy="180" r="1.3"/><circle cx="395" cy="235" r="1.7"/></g>
+            </g>
+          </g>
+          <path d="M69 362C159 399 427 270 491 153" fill="none" stroke="var(--accent)" stroke-opacity=".55" stroke-width="1.3" stroke-dasharray="5 8"/>
+          <circle cx="486" cy="161" r="6" fill="var(--lime)" stroke="var(--accent)" stroke-width="1"/><circle cx="97" cy="350" r="4" fill="var(--accent)"/>
+          <g fill="var(--muted)" font-size="10" font-family="monospace" letter-spacing="2"><text x="35" y="65">01 / EARTH</text><text x="385" y="463">OUR HOME</text></g>
+        </svg>
+        <div class="planet-label"><span><span class="dot"></span> ЖИВА ПЛАНЕТА</span><span>03 / SOLAR SYSTEM</span></div>
+      </div>
+    </section>
+    <div class="ribbon" aria-label="Наші цілі"><div><strong>01</strong><span>планета, яка є<br>нашим домом</span></div><div><strong>05</strong><span>звичок, з яких<br>можна почати</span></div><div><strong>∞</strong><span>можливостей<br>зробити краще</span></div></div>
+    <section class="section" id="why">
+      <div class="eyebrow"><span class="dot"></span> 01 / Зрозуміти</div>
+      <div class="section-head"><h2>Природа — наша система життєзабезпечення.</h2><p>Усе взаємопов'язано: здоров'я людей, стан екосистем і те, як ми використовуємо ресурси.</p></div>
+      <div class="cards">
+        <article class="info-card"><div class="card-art" style="background:#dce8c0"><span class="art-no">01 / AIR</span><svg viewBox="0 0 300 154" aria-hidden="true"><circle cx="211" cy="42" r="23" fill="#f5d975"/><path d="M0 130 62 57 115 116 175 32 261 123 300 79V154H0Z" fill="#91ad79"/><path d="M0 143 55 112 103 135 153 92 216 137 260 104 300 132V154H0Z" fill="#386b53"/><g fill="#214d3d"><path d="M45 145V81l-20 34h13l-22 25h29ZM45 81l20 34H52l22 25H45Z"/><path d="M244 154V75l-24 43h15l-25 32h34ZM244 75l24 43h-15l25 32h-34Z"/></g><path d="M90 44h52m-39-12h42" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg></div><h3>Чисте повітря</h3><p>Забруднення повітря шкодить здоров'ю. Енергоефективність, громадський транспорт і зелені насадження допомагають зменшити негативний вплив.</p><span class="tiny-tag">Дихати вільно ↗</span></article>
+        <article class="info-card"><div class="card-art" style="background:#c6e5e5"><span class="art-no">02 / WATER</span><svg viewBox="0 0 300 154" aria-hidden="true"><circle cx="150" cy="76" r="49" fill="#eff9ee"/><path d="M150 31C140 50 114 73 114 94a36 36 0 0 0 72 0c0-21-26-44-36-63Z" fill="#388c9d"/><path d="M128 91q0 17 14 21" stroke="#b8e8e3" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M0 117Q38 99 75 117T150 117T225 117T300 117V154H0Z" fill="#68adb4"/><path d="M0 134Q38 116 75 134T150 134T225 134T300 134V154H0Z" fill="#287384"/></svg></div><h3>Жива вода</h3><p>Річки, озера та океани підтримують життя. Економити воду, не смітити й не зливати небезпечні речовини в каналізацію — прості способи їх захистити.</p><span class="tiny-tag">Берегти кожну краплю ↗</span></article>
+        <article class="info-card"><div class="card-art" style="background:#eadfc6"><span class="art-no">03 / LIFE</span><svg viewBox="0 0 300 154" aria-hidden="true"><circle cx="154" cy="81" r="55" fill="#f7edd1"/><path d="M150 151Q151 85 160 43M151 112Q123 77 94 67M154 99Q180 67 214 59" fill="none" stroke="#3b6b45" stroke-width="5" stroke-linecap="round"/><path d="M160 77Q121 46 169 25 188 57 160 77Z" fill="#5d8b4f"/><path d="M136 102Q87 113 79 57 127 52 136 102Z" fill="#91b75e"/><path d="M167 96Q169 53 225 48 230 91 167 96Z" fill="#316c50"/><path d="M0 146Q70 116 143 142T300 132V154H0Z" fill="#6d9261"/><g fill="#b68e47"><circle cx="57" cy="60" r="4"/><circle cx="240" cy="91" r="4"/><circle cx="228" cy="27" r="3"/></g></svg></div><h3>Біорізноманіття</h3><p>Кожен вид має свою роль в екосистемі. Збереження лісів, природних середовищ і запилювачів підтримує рівновагу та стійкість природи.</p><span class="tiny-tag">Захищати життя ↗</span></article>
+      </div>
+    </section>
+    <section class="section" id="challenge" style="padding-top:0">
+      <div class="challenge"><div><div class="eyebrow"><span class="dot"></span> 02 / Діяти</div><h2>Твій зелений челендж.</h2><p>Відмічай екозвички, які вже виконав або виконала сьогодні. Не потрібно бути ідеальними — важливо діяти.</p><div class="progress-box"><div class="progress-num"><strong id="progressText">0/5</strong><span>звичок виконано</span></div><div class="progress-track" id="progressBar" role="progressbar" aria-label="Виконано екозвичок" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div class="progress-fill" id="progressFill"></div></div><p id="progressMessage" aria-live="polite">Твій шлях починається з першого кроку.</p><button type="button" class="reset" id="resetHabits">Почати спочатку</button></div></div>
+      <div class="habit-list">
+        <label class="habit"><input type="checkbox" data-habit="bottle"><span class="habit-icon" aria-hidden="true">💧</span><span><strong>Багаторазова пляшка</strong><small>Замість зайвої одноразової упаковки.</small></span></label>
+        <label class="habit"><input type="checkbox" data-habit="transport"><span class="habit-icon" aria-hidden="true">🚲</span><span><strong>Екологічніша подорож</strong><small>Пішки, велосипедом або громадським транспортом.</small></span></label>
+        <label class="habit"><input type="checkbox" data-habit="sort"><span class="habit-icon" aria-hidden="true">♻️</span><span><strong>Сортування відходів</strong><small>За правилами місцевого пункту прийому.</small></span></label>
+        <label class="habit"><input type="checkbox" data-habit="energy"><span class="habit-icon" aria-hidden="true">💡</span><span><strong>Економія електроенергії</strong><small>Вимикаю непотрібне світло та прилади.</small></span></label>
+        <label class="habit"><input type="checkbox" data-habit="bag"><span class="habit-icon" aria-hidden="true">🛍️</span><span><strong>Своя торбинка</strong><small>Використовую те, що вже маю.</small></span></label>
+      </div></div>
+    </section>
+    <section class="section" id="quiz" style="padding-top:0">
+      <div class="quiz"><div class="quiz-intro"><div class="eyebrow"><span class="dot"></span> 03 / Перевірити себе</div><h2>Наскільки ти eco-aware?</h2><p>Три запитання, щоб перевірити свої екологічні знання. Дізнайся правильні відповіді та отримай результат.</p></div><div class="quiz-box"><div class="quiz-top"><span id="quizCount">ПИТАННЯ 01 / 03</span><div id="quizDots" class="quiz-dots" aria-hidden="true"></div></div><div id="quizContent"></div><noscript>Увімкни JavaScript, щоб пройти тест.</noscript></div></div>
+    </section>
+    <section class="closing"><div><h2>Майбутнє не чекає. Воно починається з нас.</h2><p>Планета — не тренд. Це наш спільний дім. 🌿</p></div><a class="btn" href="#top">На початок ↑</a></section>
+  </main>
+  <footer class="wrap"><div class="foot-row"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">🌱</span><span>EARTH / 01<small>ONE PLANET. ONE FUTURE.</small></span></a><p>Створено: Ліза, 10-А клас, 2026.</p><p>Навчальний проєкт · Практична робота №9</p></div><div class="sources"><span>Більше про довкілля:</span><a href="https://www.unep.org/" target="_blank" rel="noopener noreferrer">Програма ООН з довкілля</a><a href="https://www.who.int/health-topics/air-pollution" target="_blank" rel="noopener noreferrer">ВООЗ: забруднення повітря</a><a href="https://www.cbd.int/" target="_blank" rel="noopener noreferrer">Конвенція про біорізноманіття</a></div></footer>
+  <script>
+    // 01. Безпечне збереження налаштувань у браузері.
+    const getSaved = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } };
+    const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+
+    // 02. Перемикач світлої та темної теми.
+    const themeBtn = document.querySelector('#themeBtn');
+    function setTheme(theme) {
+      const dark = theme === 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      themeBtn.setAttribute('aria-pressed', String(dark));
+      themeBtn.setAttribute('aria-label', dark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+      document.querySelector('#themeText').textContent = dark ? 'Світла тема' : 'Темна тема';
+      document.querySelector('#planetMode').textContent = dark ? '☾ Нічна сторона' : '☀ Денна сторона';
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#0b1614' : '#f4f7ef';
+      save('earth01-theme', dark ? 'dark' : 'light');
+    }
+    setTheme(getSaved('earth01-theme', 'light'));
+    themeBtn.addEventListener('click', () => setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+    // 03. Чекліст та автоматичний індикатор прогресу.
+    const habits = [...document.querySelectorAll('[data-habit]')];
+    const today = () => new Date().toLocaleDateString('en-CA');
+    const savedHabits = getSaved('earth01-habits', {});
+    const done = savedHabits && savedHabits.date === today() && Array.isArray(savedHabits.items) ? savedHabits.items : [];
+    habits.forEach(habit => { habit.checked = done.includes(habit.dataset.habit); });
+    const messages = ['Твій шлях починається з першого кроку.', 'Перший крок уже зроблено! 🌱', 'Дві корисні звички — чудовий початок.', 'Більше половини! Продовжуй.', 'Ще один крок до цілі!', 'Усі п’ять! Сьогодні ти на боці планети. 🌍'];
+    function updateHabits() {
+      const checked = habits.filter(habit => habit.checked);
+      const count = checked.length;
+      document.querySelector('#progressText').textContent = `${count}/${habits.length}`;
+      document.querySelector('#progressFill').style.width = `${count / habits.length * 100}%`;
+      document.querySelector('#progressBar').setAttribute('aria-valuenow', count);
+      document.querySelector('#progressMessage').textContent = messages[count];
+      save('earth01-habits', {date: today(), items: checked.map(habit => habit.dataset.habit)});
+    }
+    habits.forEach(habit => habit.addEventListener('change', updateHabits));
+    document.querySelector('#resetHabits').addEventListener('click', () => { habits.forEach(habit => habit.checked = false); updateHabits(); });
+    updateHabits();
+
+    // 04. Мініквіз: питання, перевірка відповідей, результат.
+    const questions = [
+      {question: 'Що найкраще допомагає зменшити кількість відходів?', options: ['Купувати більше одноразових речей', 'Використовувати речі повторно', 'Змішувати всі відходи'], correct: 1, explanation: 'Повторне використання зменшує потребу в нових речах та кількість сміття.'},
+      {question: 'Чому бджоли та інші запилювачі важливі?', options: ['Вони допомагають рослинам розмножуватися', 'Вони очищують океани від пластику', 'Вони створюють кисень замість рослин'], correct: 0, explanation: 'Запилювачі допомагають багатьом рослинам утворювати плоди й насіння.'},
+      {question: 'Яка дія допоможе економити електроенергію?', options: ['Залишати світло в порожній кімнаті', 'Тримати вікно відкритим при увімкненому кондиціонері', 'Вимикати світло, коли виходиш із кімнати'], correct: 2, explanation: 'Вимкнення непотрібного освітлення скорочує споживання електроенергії.'}
+    ];
+    let questionIndex = 0, score = 0, answered = false;
+    const quizContent = document.querySelector('#quizContent');
+    function renderQuestion() {
+      answered = false;
+      const q = questions[questionIndex];
+      document.querySelector('#quizCount').textContent = `ПИТАННЯ 0${questionIndex+1} / 0${questions.length}`;
+      document.querySelector('#quizDots').innerHTML = questions.map((_, i) => `<span class="${i <= questionIndex ? 'active' : ''}"></span>`).join('');
+      quizContent.innerHTML = `<h3 id="questionTitle" tabindex="-1">${q.question}</h3><div class="answers" role="group" aria-labelledby="questionTitle">${q.options.map((option,i) => `<button class="answer" type="button" data-answer="${i}"><span class="answer-letter">${['А','Б','В'][i]}</span>${option}</button>`).join('')}</div><p class="feedback" aria-live="polite" id="feedback"></p><button class="btn quiz-next" id="nextQuestion" type="button" disabled>${questionIndex === questions.length-1 ? 'Побачити результат' : 'Наступне питання'} →</button>`;
+      const answerButtons = [...quizContent.querySelectorAll('[data-answer]')];
+      answerButtons.forEach((button, i) => button.addEventListener('click', () => {
+        if (answered) return;
+        answered = true;
+        if (i === q.correct) score++;
+        answerButtons.forEach((item, n) => {item.disabled = true; if (n === q.correct) item.classList.add('correct'); else if (n === i) item.classList.add('wrong');});
+        document.querySelector('#feedback').textContent = (i === q.correct ? '✓ Правильно! ' : 'Не зовсім. ') + q.explanation;
+        document.querySelector('#nextQuestion').disabled = false;
+        document.querySelector('#nextQuestion').focus();
+      }));
+      document.querySelector('#nextQuestion').addEventListener('click', () => { questionIndex++; if (questionIndex < questions.length) { renderQuestion(); document.querySelector('#questionTitle').focus(); } else renderResult(); });
+    }
+    function renderResult() {
+      document.querySelector('#quizCount').textContent = 'ТВІЙ РЕЗУЛЬТАТ';
+      quizContent.innerHTML = `<h3 tabindex="-1" id="resultTitle">${score === questions.length ? 'Екогерой! 🌍' : 'Крок до зеленого майбутнього! 🌱'}</h3><div class="result-score">${score}/${questions.length}</div><p class="feedback">${score === questions.length ? 'Усі відповіді правильні. Перетворюй знання на щоденні звички!' : 'Тепер ти знаєш більше. Спробуй ще раз і закріпи свої знання.'}</p><button class="btn quiz-next" type="button" id="restartQuiz">Пройти ще раз ↻</button>`;
+      document.querySelector('#resultTitle').focus();
+      document.querySelector('#restartQuiz').addEventListener('click', () => {questionIndex = 0; score = 0; renderQuestion(); document.querySelector('#questionTitle').focus();});
+    }
+    renderQuestion();
+  </script>
+</body>
+</html>
